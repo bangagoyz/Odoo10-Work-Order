@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data>
+
+    <report
+        id="action_report_work_order"
+        string="Work Order"
+        model="work.order"
+        report_type="qweb-pdf"
+        name="booking_order_YOGABPP_08AGUSTUS2025.report_work_order"
+        file="booking_order_YOGABPP_08AGUSTUS2025.report_work_order"
+    />
+
+    <template id="report_work_order">
+      <t t-call="report.html_container">
+        <t t-foreach="docs" t-as="o">
+          <div class="page">
+            <table style="width:100%; border-collapse: collapse; font-size:12px;" border="1">
+
+              <tr>
+                <td colspan="4" style="padding:4px;">
+                  <t t-esc="o.name"/>
+                </td>
+              </tr>
+
+              <tr>
+                <td style="width:20%; padding:4px;">Team Name</td>
+                <td style="width:30%; padding:4px;"><t t-esc="o.team_id.team_name"/></td>
+                <td style="width:20%; padding:4px;">Customer</td>
+                <td style="width:30%; padding:4px;">
+                  <t t-esc="o.booking_order_reference_id.partner_id.name if o.booking_order_reference_id else ''"/>
+                </td>
+              </tr>
+
+              <tr>
+                <td style="padding:4px;">Booking Order Ref</td>
+                <td style="padding:4px;"><t t-esc="o.booking_order_reference_id.name if o.booking_order_reference_id else ''"/></td>
+                <td style="padding:4px;">Date</td>
+                <td style="padding:4px;">
+                  <t t-esc="o.planned_start"/> - <t t-esc="o.planned_end"/>
+                </td>
+              </tr>
+
+              <tr>
+                <td colspan="4" style="padding:4px; vertical-align:top;">
+                  <strong>NOTES:</strong><br/>
+                  <t t-esc="o.notes or ''"/>
+                </td>
+              </tr>
+
+              <tr>
+                <td colspan="4" style="padding:4px; height:60px; vertical-align:bottom;">
+                  <strong>Signature:</strong>
+                </td>
+              </tr>
+            </table>
+          </div>
+        </t>
+      </t>
+    </template>
+
+  </data>           
+
+    
+</odoo>

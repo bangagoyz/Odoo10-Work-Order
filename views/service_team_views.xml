@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="service_team_view_form" model="ir.ui.view">
+        <field name="name">service.team.view.form</field>
+        <field name="model">service.team</field>
+        <field name="arch" type="xml">
+            <form string="Service Team">
+                <sheet>
+                    <group>
+                        <field name="team_name"/>
+                        <field name="team_leader_id"/>
+                        <field name="team_member_ids" widget="many2many_tags"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="service_team_view_tree" model="ir.ui.view">
+        <field name="name">service.team.view.tree</field>
+        <field name="model">service.team</field>
+        <field name="arch" type="xml">
+            <tree string="Service Team">
+                <field name="team_name"/>
+                <field name="team_leader_id"/>
+                <field name="team_member_ids" widget="many2many_tags"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_service_team_view" model="ir.actions.act_window">
+            <field name="name">Service Team</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">service.team</field>
+            <field name="view_type">form</field>
+            <field name="view_id" ref="service_team_view_tree"/>
+            <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem
+        id="menu_service_team"
+        name="Service Team"
+        action="action_service_team_view"
+        parent="sales_team.menu_booking"
+        sequence="3"/>
+
+</odoo>

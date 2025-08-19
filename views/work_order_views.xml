@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="work_order_views_form" model="ir.ui.view">
+        <field name="name">work.order.form</field>
+        <field name="model">work.order</field>
+        <field name="arch" type="xml">
+            <form string="">
+                <header>
+                    <button string="Start Work" name="action_start_work" type="object" class="oe_highlight"  attrs="{'invisible': [('state','!=','pending')]}"/>
+                    <button string="End Work" name="action_end_work" type="object" class="oe_highlight" attrs="{'invisible': [('state','!=','in_progress')]}"/>
+                    <button string="Reset" name="action_reset" type="object" class="oe_highlight"/>
+                    <button string="Cancel" name="action_cancel" type="object" class="oe_highlight"/>
+                    <button name="action_print_wo" type="object" string="Print WO"/>
+                    <field name="state" widget="statusbar" statusbar_visible="pending,in_progress,cancelled"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <field name="team_id"/>
+                        <field name="team_leader_id" />
+                        <field name="team_members_ids" widget="many2many_tags"/>
+                        <field name="booking_order_reference_id" />
+                    </group>
+                    <group>
+                        <field name="planned_start" />
+                        <field name="planned_end" />
+                        <field name="date_start" />
+                        <field name="date_end" />
+                        <field name="notes" />
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="work_order_views_tree" model="ir.ui.view">
+        <field name="name">work.order.tree</field>
+        <field name="model">work.order</field>
+        <field name="arch" type="xml">
+            <tree string="">
+                <field name="name" />
+                <field name="booking_order_reference_id" />
+                <field name="team_id" />
+                <field name="team_leader_id" />
+                <field name="team_members_ids" />
+                <field name="planned_start" />
+                <field name="planned_end" />
+                <field name="date_start" />
+                <field name="date_end" />
+                <field name="notes"/>
+                <field name="state" />
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_work_order_calendar" model="ir.ui.view">
+        <field name="name">work.order.calendar</field>
+        <field name="model">work.order</field>
+        <field name="arch" type="xml">
+        <calendar string="Work Orders" date_start="planned_start" date_stop="planned_end">
+            <field name="name"/>
+            <field name="team_id"/>
+        </calendar>
+        </field>
+    </record>
+
+
+    <record id="view_work_order_cancel_wizard" model="ir.ui.view">
+    <field name="name">work.order.cancel.wizard.form</field>
+    <field name="model">work.order.cancel.wizard</field>
+    <field name="arch" type="xml">
+        <form string="Cancel Work Order">
+            <group>
+                <field name="work_order_id"/>
+                <field name="reason"/>
+            </group>
+            <footer>
+                <button string="Cancel Work Order" type="object" name="action_confirm_cancel" class="btn-primary"/>
+                <button string="Close" class="btn-secondary" special="cancel"/>
+            </footer>
+        </form>
+    </field>
+    </record>
+
+    <record id="action_work_order_view" model="ir.actions.act_window">
+            <field name="name">Work Order</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">work.order</field>
+            <field name="view_type">form</field>
+            <field name="view_id" ref="work_order_views_tree"/>
+            <field name="view_mode">tree,form,kanban,calendar,pivot,graph</field>
+    </record>
+
+    <menuitem
+        id="menu_work_order"
+        name="Work Order"
+        action="action_work_order_view"
+        parent="sales_team.menu_booking"
+        sequence="2"/>
+</odoo>
